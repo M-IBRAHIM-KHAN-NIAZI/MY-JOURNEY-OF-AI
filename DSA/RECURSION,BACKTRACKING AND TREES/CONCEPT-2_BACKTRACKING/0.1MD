@@ -1,0 +1,55 @@
+Level 0:  path = []
+           │
+           ├── (bit = 0) append(0) ──► path = [0]
+           │    │
+           │    ▼  [Level 0 PAUSED on bit = 0]
+           │  Level 1:  path = [0]
+           │             │
+           │             ├── (bit = 0) append(0) ──► path = [0, 0]
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on bit = 0]
+           │             │  Level 2: len == 2 ──► PRINT [0, 0] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() ──► path wapas [0]
+           │             │
+           │             ├── (bit = 1) append(1) ──► path = [0, 1]
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on bit = 1]
+           │             │  Level 2: len == 2 ──► PRINT [0, 1] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() ──► path wapas [0]
+           │             │
+           │             └── [Level 1 ka loop [0, 1] khatam ──► RETURN to Level 0]
+           │    │
+           │    ▲  [Level 0 RESUMES]
+           │    └── pop() ──► path wapas [] (Pehla half complete, list bilkul khali!)
+           │
+           ├── (bit = 1) append(1) ──► path = [1]
+           │    │
+           │    ▼  [Level 0 PAUSED on bit = 1]
+           │  Level 1:  path = [1]
+           │             │
+           │             ├── (bit = 0) append(0) ──► path = [1, 0]
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on bit = 0]
+           │             │  Level 2: len == 2 ──► PRINT [1, 0] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() ──► path wapas [1]
+           │             │
+           │             ├── (bit = 1) append(1) ──► path = [1, 1]
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on bit = 1]
+           │             │  Level 2: len == 2 ──► PRINT [1, 1] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() ──► path wapas [1]
+           │             │
+           │             └── [Level 1 ka loop [0, 1] khatam ──► RETURN to Level 0]
+           │    │
+           │    ▲  [Level 0 RESUMES]
+           │    └── pop() ──► path wapas [] (Aakhri '1' bhi nikal gaya!)
+           │
+           └── [Level 0 ka loop [0, 1] bhi khatam ──► PROGRAM FINISH!]
