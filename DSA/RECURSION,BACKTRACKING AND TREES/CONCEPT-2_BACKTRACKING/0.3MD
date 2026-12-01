@@ -1,0 +1,43 @@
+Level 0:  path = [], used = {}
+           │
+           ├── (ch = "A") add("A") & append("A") ──► path = ["A"], used = {"A"}
+           │    │
+           │    ▼  [Level 0 PAUSED on ch = "A"]
+           │  Level 1:  path = ["A"], used = {"A"}
+           │             │
+           │             ├── (ch = "A") "A" in used? YES ──► CONTINUE (Skip!)
+           │             │
+           │             ├── (ch = "B") add("B") & append("B") ──► path = ["A", "B"], used = {"A", "B"}
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on ch = "B"]
+           │             │  Level 2: len == 2 ──► PRINT ['A', 'B'] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() & remove("B") ──► path = ["A"], used = {"A"}
+           │             │
+           │             └── [Level 1 ka loop ["A", "B"] khatam ──► U-TURN to Level 0]
+           │    │
+           │    ▲  [Level 0 RESUMES]
+           │    └── pop() & remove("A") ──► path = [], used = {} (Midpoint: Dono bilkul khali!)
+           │
+           ├── (ch = "B") add("B") & append("B") ──► path = ["B"], used = {"B"}
+           │    │
+           │    ▼  [Level 0 PAUSED on ch = "B"]
+           │  Level 1:  path = ["B"], used = {"B"}
+           │             │
+           │             ├── (ch = "A") add("A") & append("A") ──► path = ["B", "A"], used = {"B", "A"}
+           │             │    │
+           │             │    ▼  [Level 1 PAUSED on ch = "A"]
+           │             │  Level 2: len == 2 ──► PRINT ['B', 'A'] ──► RETURN (U-Turn)
+           │             │    │
+           │             │    ▲  [Level 1 RESUMES]
+           │             │    └── pop() & remove("A") ──► path = ["B"], used = {"B"}
+           │             │
+           │             ├── (ch = "B") "B" in used? YES ──► CONTINUE (Skip!)
+           │             │
+           │             └── [Level 1 ka loop ["A", "B"] khatam ──► U-TURN to Level 0]
+           │    │
+           │    ▲  [Level 0 RESUMES]
+           │    └── pop() & remove("B") ──► path = [], used = {} (Aakhri safai complete!)
+           │
+           └── [Level 0 ka loop ["A", "B"] bhi khatam ──► PROGRAM FINISH!]
