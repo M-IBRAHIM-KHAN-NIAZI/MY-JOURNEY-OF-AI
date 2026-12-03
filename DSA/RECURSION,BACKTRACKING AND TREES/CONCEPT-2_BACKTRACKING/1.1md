@@ -1,0 +1,102 @@
+# Backtracking Master Formula Cards (All 7 Core Patterns)
+
+## Universal 3-Step Engine
+1. **Choose:** Path / grid / set mein current decision lock karo.
+2. **Explore:** Recursive call se agle kamre mein jao (`PAUSE`).
+3. **Unchoose:** Wapas aate waqt (`RESUME`) decision undo karke clean karo.
+
+---
+
+## 1. LC 78 — Subsets (Power Set)
+* **Pattern:** Pick & move forward (har step ek valid subset hai)
+* **Parameters:** `backtrack(start, path)`
+* **Base Case:** Koi `if` nahi — har kamre mein enter hote hi `result.append(path[:])`
+* **Loop & Step:** `for i in range(start, len(nums)):` -> **`backtrack(i + 1, path)`**
+* **Why `i + 1`:** Current element repeat na ho aur piche mud kar duplicate subsets (`[1,2]` vs `[2,1]`) na banein.
+* **Choose / Unchoose:** `path.append(nums[i])` / `path.pop()`
+
+---
+
+## 2. LC 39 — Combination Sum (Unlimited Reuse)
+* **Pattern:** Same element unlimited reuse + Target Pruning
+* **Parameters:** `backtrack(start, path, rem)`
+* **Base Case:**
+  * `if rem == 0:` -> `result.append(path[:]); return`
+  * `if rem < 0:` -> `return` *(Pruning Guard)*
+* **Loop & Step:** `for i in range(start, len(candidates)):` -> **`backtrack(i, path, rem - candidates[i])`**
+* **Why `i`:** Current element dobara reuse ho sakta hai, lekin pichle elements (`< i`) par wapas jaana mana hai.
+* **Choose / Unchoose:** `path.append(candidates[i])` / `path.pop()`
+
+---
+
+## 3. LC 90 — Subsets II (Duplicates in Input)
+* **Pattern:** Sort + Same-level duplicate skip
+* **Pre-Step:** **`nums.sort()`** *(Sabse pehle array sort karna lazmi hai)*
+* **Parameters:** `backtrack(start, path)`
+* **Base Case:** `result.append(path[:])`
+* **Pruning Guard (Inside Loop):**
+  `if i > start and nums[i] == nums[i - 1]: continue`
+* **Loop & Step:** `for i in range(start, len(nums)):` -> **`backtrack(i + 1, path)`**
+* **Why `i > start`:** Pehli baar duplicate pick karne deta hai (deep jaane ke liye), lekin usi level par same number dobara uthane se rokta hai.
+
+---
+
+## 4. LC 46 — Permutations (All Arrangements)
+* **Pattern:** Order matters (har position par koi bhi unused element aa sakta hai)
+* **Parameters:** `backtrack(path, used)`
+* **Base Case:** `if len(path) == len(nums):` -> `result.append(path[:]); return`
+* **Loop & Guard:** `for i in range(len(nums)):` -> `if nums[i] in used: continue`
+* **Recursive Step:** `backtrack(path, used)` *(Hamesha `0` se loop chalta hai)*
+* **Choose / Unchoose:**
+  * Choose: `used.add(nums[i])`, `path.append(nums[i])`
+  * Unchoose: `path.pop()`, `used.remove(nums[i])`
+
+---
+
+## 5. LC 22 — Generate Parentheses (Constraint Building)
+* **Pattern:** Binary choice (`(` ya `)`) with live budget counters
+* **Parameters:** `backtrack(open_count, close_count, path)`
+* **Base Case:** `if len(path) == 2 * n:` -> `result.append("".join(path)); return`
+* **2 Guarded Choices (No Loop):**
+  * **Choice 1 (`(`):** `if open_count < n:` -> `backtrack(open_count + 1, close_count, path)`
+  * **Choice 2 (`)`):** `if close_count < open_count:` -> `backtrack(open_count, close_count + 1, path)`
+* **Choose / Unchoose:** `path.append("(")` / `path.pop()` (aur same `)` ke liye)
+
+---
+
+## 6. LC 79 — Word Search (2D Grid DFS)
+* **Pattern:** 4-Directional neighbor search + In-place `#` marking
+* **Outer Starter:** Har cell `(r, c)` se `if backtrack(r, c, 0): return True`
+* **Parameters:** `backtrack(r, c, k)`
+* **Base Case & Guards:**
+  * `if k == len(word): return True` *(Manzil)*
+  * `if r < 0 or r >= rows or c < 0 or c >= cols or board[r][c] != word[k]: return False`
+* **Choose / Explore / Unchoose:**
+  * Choose: `temp = board[r][c]`, `board[r][c] = "#"`
+  * Explore: `found = (Down or Up or Right or Left)` with `k + 1`
+  * Unchoose: `board[r][c] = temp`, `return found`
+
+---
+
+## 7. LC 51 — N-Queens (Row-by-Row + Diagonal Hashing)
+* **Pattern:** Ek row mein ek Queen + $O(1)$ Set Attack Check
+* **Parameters:** `backtrack(r)`
+* **Base Case:** `if r == n:` -> `result.append(["".join(row) for row in board]); return`
+* **Attack Pruning Guard (Inside `for c in range(n)`):**
+  `if c in cols or (r + c) in pos_diag or (r - c) in neg_diag: continue`
+* **Diagonal Formulas:**
+  * **Positive Diagonal (`/`):** `r + c` *(Constant)*
+  * **Negative Diagonal (`\`):** `r - c` *(Constant)*
+* **Choose / Explore / Unchoose:**
+  * Choose: `cols.add(c)`, `pos_diag.add(r+c)`, `neg_diag.add(r-c)`, `board[r][c] = "Q"`
+  * Explore: `backtrack(r + 1)`
+  * Unchoose: `cols.remove(c)`, `pos_diag.remove(r+c)`, `neg_diag.remove(r-c)`, `board[r][c] = "."`
+
+---
+
+## Quick Master Cheat-Sheet
+* **Forward Only (No Reuse):** `i + 1` (Subsets, Subsets II)
+* **Forward + Reuse:** `i` (Combination Sum)
+* **Any Order (Reuse Blocked by Set):** `0 to n` + `used` set (Permutations)
+* **2D Grid Neighbors:** `(r+1, c)`, `(r-1, c)`, `(r, c+1)`, `(r, c-1)` + `#` mark (Word Search)
+* **Chessboard Diagonals:** `/` = `r + c` | `\` = `r - c` (N-Queens)
