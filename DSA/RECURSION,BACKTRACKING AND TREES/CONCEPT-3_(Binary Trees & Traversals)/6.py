@@ -19,7 +19,7 @@ root.left.right = TreeNode(5)
 
 def lowest_common_ancestor(node,p,q):
     if not node or node==p or node==q :
-        return node          #none khud ek node ha jo ham init mein banate hn
+        return node          
     left=lowest_common_ancestor(node.left,p,q)
     right=lowest_common_ancestor(node.right,p,q)
 
