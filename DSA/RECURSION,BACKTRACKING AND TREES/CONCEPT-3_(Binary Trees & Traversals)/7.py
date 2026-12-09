@@ -4,7 +4,7 @@
 # return karna hota hai. Yani har node ka jo Left bacha tha woh Right ban jaye, aur jo Right bacha tha woh Left ban jaye.
 
 #Original Tree                 Inverted Tree (Mirror)
-#          1                                 1
+ #          1                                 1
 #         /   \                             /   \
  #       2     3           ===>            3     2
   #     / \   / \                         / \   / \
