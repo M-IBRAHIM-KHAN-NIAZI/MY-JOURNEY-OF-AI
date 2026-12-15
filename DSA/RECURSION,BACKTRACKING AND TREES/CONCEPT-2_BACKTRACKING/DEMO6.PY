@@ -1,3 +1,4 @@
+##LC 79 : WORD SEARCH
 board = [
     ["A", "B"],
     ["C", "D"]
