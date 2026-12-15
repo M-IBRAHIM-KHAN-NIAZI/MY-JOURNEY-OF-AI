@@ -4,6 +4,6 @@ def fib(n):
         return 0
     if n ==1:
         return 1
-    return fib(n-1)+fib(n-2) 
+    return fib(n-1)+fib(n-2) #phele left side solve hugi phir right side
 
-print(fib(4))
+print(fib(3))
