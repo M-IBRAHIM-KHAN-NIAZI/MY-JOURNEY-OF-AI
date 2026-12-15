@@ -1,3 +1,4 @@
+#(Path Sum - LC 112)
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -18,6 +19,7 @@ root.left.right = TreeNode(5)
 
 def has_path_sum(node, targetSum):
     # Base Case 1 (Dead-End Guard): Agar khali hawa (None) mil jaye toh False
+    
     if not node:
         return False
 
