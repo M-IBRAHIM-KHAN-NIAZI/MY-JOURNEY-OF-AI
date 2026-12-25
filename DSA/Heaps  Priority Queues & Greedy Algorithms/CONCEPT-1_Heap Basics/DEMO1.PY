@@ -21,6 +21,9 @@ class KthLargest:
 
         return self.heap[0]             # Top-k mein sabse chhota = exact kth largest
 
+# --- Time & Space Complexity (LC 703) ---
+# __init__: Time O(n log n) [heapify O(n) + while loop mein n-k pops * O(log n)] | Space O(k) [heap mein max k elements store rehte hain]
+# add(val): Time O(log k)   [push/pop sirf k+1 size ke heap par]                 | Space O(1) [koi nayi list nahi banti]
 
 # --- Local Testing ---
 if __name__ == "__main__":
