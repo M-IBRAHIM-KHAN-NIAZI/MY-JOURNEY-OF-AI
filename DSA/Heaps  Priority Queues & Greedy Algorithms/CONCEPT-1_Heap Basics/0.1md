@@ -2,7 +2,8 @@
 
 ## 1. Min-Heap Structure (List View + Tree View)
 
-Python mein Heap ek normal `list` ke andar store hota hai, lekin woh **Complete Binary Tree** ki tarah kaam karta hai (level-by-level, **left-to-right** bharta hai).
+Python mein Heap ek normal `list` ke andar store hota hai, lekin woh **Complete Binary Tree** ki tarah kaam karta hai
+ (level-by-level, **left-to-right** bharta hai).
 
 ```text
 List:  [ 2,  5,  8,  10,  12,  15,  20 ]
