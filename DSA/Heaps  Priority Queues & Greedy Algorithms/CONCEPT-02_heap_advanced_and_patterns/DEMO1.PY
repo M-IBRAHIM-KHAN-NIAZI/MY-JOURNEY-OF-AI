@@ -14,7 +14,8 @@ def merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:
 
     for i, node in enumerate(lists):
         if node:
-            heapq.heappush(min_heap, (node.val, i, node))
+         
+         heapq.heappush(min_heap, (node.val, i, node))
 
     dummy = ListNode(0)
     tail = dummy
